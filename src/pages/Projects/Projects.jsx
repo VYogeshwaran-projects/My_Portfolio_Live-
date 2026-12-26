@@ -11,8 +11,8 @@ const projects = [
     src: "rock.jpg",
     link: "https://i.postimg.cc/DwgWTfP0/Annotation-2025-03-19-113338.png",
     color: "#5196fd",
-    githubLink: "https://github.com/olovajs/olova",
-    liveLink: "https://olova.js.org/",
+    githubLink: "",
+    liveLink: "",
   },
   {
     title: "A sleek portfolio built with React and Tailwind CSS ",
@@ -21,8 +21,8 @@ const projects = [
     src: "tree.jpg",
     link: "https://i.postimg.cc/J75CKyrs/Annotation-2025-04-01-203959.png",
     color: "#8f89ff",
-    githubLink: "https://github.com/seraprogrammer/portfolio",
-    liveLink: "https://codervai.vercel.app",
+    githubLink: "",
+    liveLink: "",
   },
   {
     title: "🚀 CodeWhisperer",
@@ -31,8 +31,8 @@ const projects = [
     src: "water.jpg",
     link: "https://i.postimg.cc/J4jPVFY0/Annotation-2025-04-01-204723.png",
     color: "#fff",
-    githubLink: "https://github.com/seraprogrammer/codewhisperer",
-    liveLink: "https://codewhisperer.vercel.app/",
+    githubLink: "",
+    liveLink: "",
   },
   {
     title: "CodeKori 🔥",
@@ -41,8 +41,8 @@ const projects = [
     src: "house.jpg",
     link: "https://i.postimg.cc/cHQr4fpR/Annotation-2025-04-01-205350.png",
     color: "#ed649e",
-    githubLink: "https://github.com/seraprogrammer/CodeKori",
-    liveLink: "https://codekori.js.org",
+    githubLink: "",
+    liveLink: "",
   },
 ];
 
