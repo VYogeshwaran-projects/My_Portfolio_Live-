@@ -1,0 +1,1248 @@
+
+/* ==========================================
+   COSMIC EDUCATION PAGE
+========================================== */
+
+.cosmic-education-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 110px 5% 35px;
+  color: #f8fafc;
+  background: transparent;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.cosmic-education-page *,
+.cosmic-education-page *::before,
+.cosmic-education-page *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.edu-page-header {
+  text-align: center;
+  max-width: 1000px;
+  margin: 0 auto 25px;
+}
+
+.edu-section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 17px;
+  border: 1px solid #38bdf855;
+  border-radius: 30px;
+  background: #0b1729b3;
+  color: #bae6fd;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  backdrop-filter: blur(12px);
+}
+
+.edu-section-badge svg {
+  color: #38bdf8;
+  animation: eduRotate 15s linear infinite;
+}
+
+.edu-page-header h1 {
+  margin: 16px 0 10px;
+  font-size: clamp(35px, 4.5vw, 65px);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.edu-page-header h1 span {
+  background: linear-gradient(
+    110deg,
+    #22d3ee,
+    #38bdf8,
+    #818cf8,
+    #22d3ee
+  );
+  background-size: 250% 250%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: eduGradient 7s ease infinite;
+}
+
+.edu-page-header p {
+  color: #94a3b8;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+}
+
+.edu-header-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 18px;
+  color: #38bdf8;
+}
+
+.edu-header-divider span {
+  width: 90px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #38bdf877
+  );
+}
+
+.edu-header-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+/* ==========================================
+   ACADEMIC SUMMARY
+========================================== */
+
+.edu-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 30px;
+  padding: 13px 28px;
+
+  border: 1px solid #33415566;
+  border-radius: 12px;
+
+  background: #0b172980;
+  backdrop-filter: blur(14px);
+}
+
+.edu-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.edu-summary-item > svg {
+  color: #38bdf8;
+}
+
+.edu-summary-item:nth-child(3) > svg {
+  color: #a78bfa;
+}
+
+.edu-summary-item:nth-child(5) > svg {
+  color: #34d399;
+}
+
+.edu-summary-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.edu-summary-item strong {
+  font-size: 19px;
+  font-weight: 800;
+  color: #f1f5f9;
+}
+
+.edu-summary-item span {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.edu-summary-separator {
+  width: 1px;
+  height: 30px;
+  background: #334155;
+}
+
+/* ==========================================
+   HORIZONTAL TIMELINE
+========================================== */
+
+.edu-timeline {
+  --planet-height: 140px;
+  --milestone-height: 46px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 50px;
+
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.edu-timeline-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.edu-timeline-line {
+  position: absolute;
+
+  top: calc(var(--planet-height) + 13px);
+  left: 5%;
+  right: 5%;
+
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a78bfa 20%,
+    #818cf8 50%,
+    #38bdf8 80%,
+    transparent
+  );
+
+  box-shadow:
+    0 0 12px #38bdf877,
+    0 0 25px #818cf833;
+
+  overflow: hidden;
+}
+
+.edu-timeline-energy {
+  position: absolute;
+  top: 0;
+  left: -100px;
+
+  width: 100px;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff,
+    #22d3ee,
+    transparent
+  );
+
+  animation: eduEnergyFlow 4s linear infinite;
+}
+
+.edu-timeline-energy.second {
+  animation-delay: 2s;
+}
+
+/* ==========================================
+   FLOATING YEAR PLANETS
+========================================== */
+
+.edu-planet-area {
+  position: relative;
+  height: var(--planet-height);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+.edu-planet {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 95px;
+  height: 95px;
+
+  border-radius: 50%;
+  border: 1px solid var(--edu-color);
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    color-mix(
+      in srgb,
+      var(--edu-color) 25%,
+      #0b1729
+    ),
+    #061020 75%
+  );
+
+  box-shadow:
+    inset 0 0 30px
+      color-mix(
+        in srgb,
+        var(--edu-color) 20%,
+        transparent
+      ),
+    0 0 35px
+      color-mix(
+        in srgb,
+        var(--edu-color) 18%,
+        transparent
+      );
+
+  animation: eduPlanetFloat 5s ease-in-out infinite;
+}
+
+.edu-timeline-item:last-child .edu-planet {
+  animation-delay: -2s;
+}
+
+.edu-planet strong {
+  position: relative;
+  z-index: 2;
+
+  color: var(--edu-color);
+  font-size: 27px;
+  font-weight: 800;
+
+  text-shadow: 0 0 18px var(--edu-color);
+}
+
+.edu-planet-surface {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+
+  background-image: radial-gradient(
+    circle,
+    var(--edu-color) 0.7px,
+    transparent 1px
+  );
+
+  background-size: 8px 8px;
+  opacity: 0.18;
+
+  mask-image: radial-gradient(
+    circle,
+    black,
+    transparent 75%
+  );
+}
+
+.edu-planet-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 160px;
+  height: 45px;
+
+  border: 1px solid var(--edu-color);
+  border-radius: 50%;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(-25deg);
+
+  opacity: 0.6;
+}
+
+.edu-planet-orbit.orbit-two {
+  width: 145px;
+  height: 55px;
+  opacity: 0.25;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(45deg);
+}
+
+.edu-planet-orbit span {
+  position: absolute;
+  left: 0;
+  top: 50%;
+
+  width: 5px;
+  height: 5px;
+
+  background: white;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 10px white,
+    0 0 18px var(--edu-color);
+}
+
+.edu-planet-label {
+  color: var(--edu-color);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+
+/* ==========================================
+   GLOWING TIMELINE NODES
+========================================== */
+
+.edu-milestone-area {
+  position: relative;
+  height: var(--milestone-height);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.edu-milestone {
+  position: relative;
+  z-index: 3;
+
+  width: 28px;
+  height: 28px;
+}
+
+.edu-node-ring {
+  position: absolute;
+  inset: 0;
+
+  border: 1px solid var(--edu-color);
+  border-radius: 50%;
+
+  background: #081426;
+  box-shadow: 0 0 18px var(--edu-color);
+}
+
+.edu-node-center {
+  position: absolute;
+  inset: 8px;
+
+  border-radius: 50%;
+  background: var(--edu-color);
+
+  box-shadow:
+    0 0 10px var(--edu-color),
+    0 0 20px var(--edu-color);
+}
+
+.edu-node-pulse {
+  position: absolute;
+  inset: -5px;
+
+  border: 1px solid var(--edu-color);
+  border-radius: 50%;
+
+  animation: eduNodePulse 2.5s infinite;
+}
+
+.edu-node-connection {
+  flex: 1;
+  width: 1px;
+  background: var(--edu-color);
+  opacity: 0.7;
+}
+
+/* ==========================================
+   EDUCATION CARDS
+========================================== */
+
+.edu-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+
+  padding: 24px;
+  border-radius: 16px;
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--edu-color) 40%,
+    #1e293b
+  );
+
+  background: linear-gradient(
+    145deg,
+    #0c182ce8,
+    #080f20e8
+  );
+
+  backdrop-filter: blur(18px);
+
+  box-shadow: 0 12px 35px #00000030;
+
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s,
+    transform 0.3s;
+}
+
+.edu-card:hover {
+  transform: translateY(-5px);
+
+  border-color: var(--edu-color);
+
+  box-shadow:
+    0 0 35px color-mix(
+      in srgb,
+      var(--edu-color) 20%,
+      transparent
+    );
+}
+
+.edu-card-glow {
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  width: 180px;
+  height: 180px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    var(--edu-color),
+    transparent 70%
+  );
+
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.edu-card-shimmer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    #ffffff09 50%,
+    transparent 75%
+  );
+
+  background-size: 250% 100%;
+  background-position: 100% 0;
+
+  pointer-events: none;
+}
+
+.edu-card:hover .edu-card-shimmer {
+  animation: eduShimmer 1.2s ease;
+}
+
+.edu-card-corner {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  width: 17px;
+  height: 17px;
+
+  border-top: 1px solid var(--edu-color);
+  border-right: 1px solid var(--edu-color);
+
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ==========================================
+   CARD HEADER
+========================================== */
+
+.edu-card-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 18px;
+}
+
+.edu-degree-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 52px;
+  height: 52px;
+
+  border-radius: 12px;
+  color: var(--edu-color);
+
+  background: color-mix(
+    in srgb,
+    var(--edu-color) 10%,
+    #091326
+  );
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--edu-color) 30%,
+    transparent
+  );
+
+  transition: transform 0.3s;
+}
+
+.edu-card:hover .edu-degree-icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.edu-card-meta {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.edu-degree-type {
+  color: var(--edu-color);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.edu-period {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.edu-period svg {
+  flex-shrink: 0;
+}
+
+.edu-completed-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 6px 9px;
+  border-radius: 20px;
+
+  color: #34d399;
+  font-size: 10px;
+
+  border: 1px solid #34d39933;
+  background: #34d3990d;
+}
+
+/* ==========================================
+   DEGREE INFORMATION
+========================================== */
+
+.edu-degree-title {
+  margin: 0 0 10px;
+
+  color: #f8fafc;
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.edu-university {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--edu-color);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.edu-university svg {
+  flex-shrink: 0;
+}
+
+.edu-description {
+  margin: 17px 0;
+
+  padding-left: 12px;
+  border-left: 2px solid var(--edu-color);
+
+  color: #aebdd1;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   ANIMATED CGPA PROGRESS
+========================================== */
+
+.edu-cgpa-section {
+  padding: 15px;
+  margin: 0 0 18px;
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--edu-color) 20%,
+    transparent
+  );
+
+  border-radius: 10px;
+
+  background: color-mix(
+    in srgb,
+    var(--edu-color) 4%,
+    #091326
+  );
+}
+
+.edu-cgpa-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.edu-cgpa-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.edu-cgpa-label svg {
+  color: var(--edu-color);
+}
+
+.edu-cgpa-value {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.edu-cgpa-value strong {
+  color: var(--edu-color);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.edu-cgpa-value span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.edu-cgpa-track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+
+  border-radius: 10px;
+  background: #26354b;
+
+  overflow: hidden;
+}
+
+.edu-cgpa-progress {
+  position: relative;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    color-mix(
+      in srgb,
+      var(--edu-color) 60%,
+      #172554
+    ),
+    var(--edu-color)
+  );
+
+  box-shadow: 0 0 12px var(--edu-color);
+  overflow: hidden;
+}
+
+.edu-progress-shimmer {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff88,
+    transparent
+  );
+
+  width: 40%;
+
+  animation: eduProgressShimmer 3s infinite;
+}
+
+.edu-cgpa-scale {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 7px;
+
+  color: #64748b;
+  font-size: 9px;
+}
+
+/* ==========================================
+   ACADEMIC SUBJECTS
+========================================== */
+
+.edu-subjects {
+  padding-top: 14px;
+  border-top: 1px solid #33415566;
+}
+
+.edu-subjects h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin: 0 0 13px;
+
+  color: #dbeafe;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.edu-subjects h3 svg {
+  color: var(--edu-color);
+}
+
+.edu-subject-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.edu-subject {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+
+  color: #aebdd1;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.edu-subject > span {
+  flex-shrink: 0;
+
+  width: 5px;
+  height: 5px;
+  margin-top: 6px;
+
+  border-radius: 50%;
+  background: var(--edu-color);
+
+  box-shadow: 0 0 7px var(--edu-color);
+}
+
+/* ==========================================
+   TECHNOLOGY BADGES
+========================================== */
+
+.edu-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.edu-skills span {
+  padding: 6px 10px;
+  border-radius: 6px;
+
+  color: var(--edu-color);
+  font-size: 10px;
+  font-weight: 600;
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--edu-color) 25%,
+    transparent
+  );
+
+  background: color-mix(
+    in srgb,
+    var(--edu-color) 7%,
+    #091326
+  );
+
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+
+.edu-skills span:hover {
+  transform: translateY(-3px);
+  border-color: var(--edu-color);
+
+  box-shadow: 0 0 15px color-mix(
+    in srgb,
+    var(--edu-color) 25%,
+    transparent
+  );
+}
+
+/* ==========================================
+   PAGE FOOTER
+========================================== */
+
+.edu-page-footer {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.edu-page-footer > svg {
+  display: block;
+  margin: 0 auto 9px;
+
+  color: #818cf8;
+  animation: eduSparkle 3s infinite;
+}
+
+.edu-page-footer h3 {
+  color: #dbeafe;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.edu-page-footer p {
+  margin-top: 7px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes eduRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eduGradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes eduPlanetFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes eduEnergyFlow {
+  from {
+    left: -100px;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+@keyframes eduNodePulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes eduProgressShimmer {
+  from {
+    left: -40%;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+@keyframes eduShimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes eduSparkle {
+  0%, 100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   SMALL DESKTOP
+========================================== */
+
+@media (max-width: 1100px) {
+  .cosmic-education-page {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+
+  .edu-timeline {
+    gap: 30px;
+  }
+
+  .edu-card {
+    padding: 20px;
+  }
+
+  .edu-degree-title {
+    font-size: 20px;
+  }
+
+  .edu-card-header {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}
+
+/* ==========================================
+   MOBILE VERTICAL TIMELINE
+========================================== */
+
+@media (max-width: 768px) {
+  .cosmic-education-page {
+    padding: 105px 16px 35px;
+  }
+
+  .edu-page-header h1 {
+    font-size: 38px;
+  }
+
+  .edu-page-header p {
+    font-size: 12px;
+  }
+
+  .edu-summary {
+    gap: 15px;
+    padding: 12px 16px;
+  }
+
+  .edu-summary-item {
+    gap: 7px;
+  }
+
+  .edu-summary-item > svg {
+    width: 17px;
+  }
+
+  .edu-summary-item strong {
+    font-size: 16px;
+  }
+
+  .edu-summary-item span {
+    font-size: 9px;
+  }
+
+  .edu-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+
+    max-width: 550px;
+    padding-left: 28px;
+  }
+
+  .edu-timeline-line {
+    top: 0;
+    bottom: 0;
+    left: 8px;
+    right: auto;
+
+    width: 2px;
+    height: auto;
+
+    background: linear-gradient(
+      to bottom,
+      #a78bfa,
+      #818cf8,
+      #38bdf8
+    );
+  }
+
+  .edu-timeline-energy {
+    top: -100px;
+    left: 0;
+
+    width: 100%;
+    height: 100px;
+
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      white,
+      #38bdf8,
+      transparent
+    );
+
+    animation: eduVerticalEnergy 4s linear infinite;
+  }
+
+  .edu-planet-area {
+    height: 130px;
+  }
+
+  .edu-milestone-area {
+    position: absolute;
+    top: 160px;
+    left: -20px;
+
+    width: 20px;
+    height: 22px;
+
+    transform: translateX(-50%);
+  }
+
+  .edu-milestone {
+    width: 20px;
+    height: 20px;
+  }
+
+  .edu-node-center {
+    inset: 6px;
+  }
+
+  .edu-node-connection {
+    display: none;
+  }
+
+  .edu-card {
+    padding: 18px;
+  }
+
+  .edu-card::before {
+    content: "";
+
+    position: absolute;
+    top: 39px;
+    right: 100%;
+
+    width: 12px;
+    height: 1px;
+
+    background: var(--edu-color);
+  }
+
+  .edu-degree-title {
+    font-size: 20px;
+  }
+
+  .edu-subject-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+}
+
+@keyframes eduVerticalEnergy {
+  from {
+    top: -100px;
+  }
+
+  to {
+    top: 100%;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .cosmic-education-page {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .edu-page-header h1 {
+    font-size: 34px;
+  }
+
+  .edu-summary {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .edu-summary-item {
+    gap: 5px;
+  }
+
+  .edu-summary-item > svg {
+    width: 14px;
+  }
+
+  .edu-card {
+    padding: 15px;
+  }
+
+  .edu-degree-title {
+    font-size: 18px;
+  }
+
+  .edu-completed-badge {
+    font-size: 9px;
+  }
+
+  .edu-cgpa-label {
+    font-size: 10px;
+  }
+
+  .edu-cgpa-value strong {
+    font-size: 22px;
+  }
+
+  .edu-university {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-education-page *,
+  .cosmic-education-page *::before,
+  .cosmic-education-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .edu-timeline-energy,
+  .edu-node-pulse,
+  .edu-progress-shimmer {
+    display: none;
+  }
+}

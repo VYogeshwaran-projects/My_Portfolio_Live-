@@ -1,0 +1,1139 @@
+
+/* ==========================================
+   MAIN HEADER
+========================================== */
+
+.portfolio-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 86px;
+  padding: 16px 30px;
+  box-sizing: border-box;
+  z-index: 100;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+
+  background: linear-gradient(
+    to bottom,
+    #020617 0%,
+    rgba(2, 6, 23, 0.8) 45%,
+    transparent 100%
+  );
+
+  animation: headerEntrance 0.8s ease both;
+}
+
+/* ==========================================
+   BRAND LOGO
+========================================== */
+
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  color: #f8fafc;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  text-decoration: none;
+
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.header-brand span {
+  color: #38bdf8;
+}
+
+.header-brand:hover {
+  transform: scale(1.08);
+  color: #67e8f9;
+}
+
+/* ==========================================
+   CENTER NAVIGATION
+========================================== */
+
+.navigation-wrapper {
+  position: relative;
+  padding: 1.5px;
+  border-radius: 50px;
+
+  background: linear-gradient(
+    110deg,
+    #2dd4bf,
+    #38bdf8,
+    #6366f1,
+    #a78bfa,
+    #2dd4bf
+  );
+
+  background-size: 300% 100%;
+
+  animation: navigationGradient 6s linear infinite;
+
+  box-shadow: 0 4px 25px rgba(56, 189, 248, 0.08);
+}
+
+.navigation-dock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+
+  padding: 9px 12px;
+  border-radius: 50px;
+  background: #0b1526;
+}
+
+.navigation-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 9px 12px;
+  border-radius: 30px;
+
+  color: #b9c5d8;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.navigation-link:hover {
+  background: #17263c;
+  color: #ffffff;
+}
+
+.navigation-active {
+  background: #233b50;
+  color: #ffffff;
+}
+
+.navigation-icon {
+  flex-shrink: 0;
+  font-size: 15px;
+
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.navigation-link:hover .navigation-icon {
+  transform: translateY(-3px);
+  color: #38bdf8;
+}
+
+.navigation-active .navigation-icon {
+  color: #67e8f9;
+}
+
+.navigation-link:active {
+  transform: scale(0.95);
+}
+
+/* ==========================================
+   TOP RIGHT ACTION BUTTONS
+========================================== */
+
+.header-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-learn-button,
+.header-resume-button {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 42px;
+  padding: 11px 16px;
+  box-sizing: border-box;
+
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+
+  cursor: pointer;
+  overflow: hidden;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+/* ==========================================
+   LEARN MORE BUTTON
+========================================== */
+
+.header-learn-button {
+  color: #e2e8f0;
+  background: #0b1424;
+  border: 1px solid #334155;
+}
+
+.header-learn-button:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+  background: #101e32;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 0 20px rgba(56, 189, 248, 0.15);
+}
+
+.learn-arrow {
+  font-size: 11px;
+  color: #38bdf8;
+
+  transition: transform 0.3s ease;
+}
+
+.header-learn-button:hover .learn-arrow {
+  transform: translateY(3px);
+}
+
+/* ==========================================
+   GET RESUME BUTTON
+========================================== */
+
+.header-resume-button {
+  color: #ffffff;
+
+  background: linear-gradient(
+    110deg,
+    #2563eb,
+    #4f46e5
+  );
+
+  border: 1px solid #60a5fa;
+
+  box-shadow:
+    0 4px 18px rgba(37, 99, 235, 0.2);
+}
+
+.header-resume-button:hover {
+  color: #ffffff;
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 6px 25px rgba(37, 99, 235, 0.45);
+}
+
+/* Animated light sweep */
+
+.header-resume-button::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 65%;
+  height: 100%;
+
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.header-resume-button:hover::before {
+  animation: resumeShine 0.8s ease;
+}
+
+.download-icon {
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.header-resume-button:hover .download-icon {
+  animation: downloadBounce 0.7s ease;
+}
+
+.header-learn-button:active,
+.header-resume-button:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================
+   MOBILE MENU BUTTON
+========================================== */
+
+.mobile-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  background: #0b1526;
+  border: 1px solid #334155;
+  border-radius: 9px;
+
+  color: #e2e8f0;
+  font-size: 18px;
+  cursor: pointer;
+
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.mobile-menu-toggle:hover {
+  border-color: #38bdf8;
+  background: #17263c;
+}
+
+.mobile-menu-toggle:active {
+  transform: scale(0.92);
+}
+
+.mobile-navigation {
+  display: none;
+}
+
+/* ==========================================
+   HEADER ANIMATIONS
+========================================== */
+
+@keyframes headerEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navigationGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 300% 50%;
+  }
+}
+
+@keyframes resumeShine {
+  from {
+    left: -100%;
+  }
+
+  to {
+    left: 150%;
+  }
+}
+
+@keyframes downloadBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(4px);
+  }
+
+  70% {
+    transform: translateY(-3px);
+  }
+}
+
+/* ==========================================
+   LARGE DESKTOP
+========================================== */
+
+@media (min-width: 1600px) {
+  .portfolio-header {
+    padding-left: 45px;
+    padding-right: 45px;
+  }
+
+  .navigation-link {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+
+  .header-learn-button,
+  .header-resume-button {
+    padding: 12px 20px;
+    font-size: 13px;
+  }
+}
+
+/* ==========================================
+   LAPTOP RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1250px) {
+  .portfolio-header {
+    padding: 16px 20px;
+    gap: 12px;
+  }
+
+  .navigation-dock {
+    padding: 8px;
+    gap: 1px;
+  }
+
+  .navigation-link {
+    padding: 9px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .navigation-icon {
+    font-size: 13px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .header-learn-button,
+  .header-resume-button {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+}
+
+/* ==========================================
+   TABLET AND MOBILE
+========================================== */
+
+@media (max-width: 1150px) {
+  .portfolio-header {
+    display: flex;
+    justify-content: space-between;
+
+    min-height: 70px;
+    padding: 12px 20px;
+
+    background: #020617;
+    border-bottom: 1px solid #1e293b;
+  }
+
+  .navigation-wrapper,
+  .header-actions {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .mobile-navigation {
+    display: block;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    background: #080f1e;
+    border-bottom: 1px solid #26364f;
+
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    pointer-events: none;
+
+    transition:
+      max-height 0.4s ease,
+      opacity 0.3s ease,
+      visibility 0.3s ease;
+  }
+
+  .mobile-navigation-open {
+    max-height: calc(100vh - 70px);
+    max-height: calc(100dvh - 70px);
+
+    opacity: 1;
+    visibility: visible;
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+
+  .mobile-navigation-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+  }
+
+  .mobile-navigation-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 15px;
+    border-radius: 8px;
+
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition:
+      background 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .mobile-navigation-link:hover,
+  .mobile-active {
+    background: #17263c;
+    color: #67e8f9;
+  }
+
+  .mobile-header-actions {
+    display: flex;
+    gap: 12px;
+
+    margin-top: 12px;
+    padding-top: 18px;
+
+    border-top: 1px solid #26364f;
+  }
+
+  .mobile-header-actions > * {
+    flex: 1;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 400px) {
+  .portfolio-header {
+    padding: 12px 15px;
+  }
+
+  .header-brand {
+    font-size: 24px;
+  }
+
+  .mobile-navigation-content {
+    padding: 15px;
+  }
+
+  .mobile-header-actions {
+    flex-direction: column;
+  }
+
+  .mobile-header-actions > * {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.portfolio-header a:focus-visible,
+.portfolio-header button:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-header,
+  .portfolio-header *,
+  .portfolio-header *::before,
+  .portfolio-header *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================
+   COSMIC SPACE THEMED ACTION BUTTONS
+========================================== */
+
+.header-actions {
+  gap: 20px;
+  align-items: center;
+}
+
+/* ==========================================
+   COMMON COSMIC BUTTON
+========================================== */
+
+.cosmic-button {
+  position: relative;
+  isolation: isolate;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+  padding: 12px 17px;
+
+  border-radius: 50px;
+  overflow: visible;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+/* Disable previous button shine effect */
+
+.cosmic-button::before {
+  display: none;
+}
+
+.cosmic-button-content {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ==========================================
+   LEARN MORE - STARLIGHT BUTTON
+========================================== */
+
+.header-learn-button.cosmic-button {
+  color: #e2e8f0;
+
+  background: linear-gradient(
+    135deg,
+    #071223,
+    #0b1b30,
+    #071223
+  );
+
+  border: 1px solid #38bdf8;
+
+  box-shadow:
+    0 0 12px rgba(56, 189, 248, 0.08),
+    inset 0 0 10px rgba(56, 189, 248, 0.04);
+}
+
+.header-learn-button.cosmic-button:hover {
+  color: #ffffff;
+  border-color: #67e8f9;
+
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 0 20px rgba(56, 189, 248, 0.3),
+    0 0 40px rgba(56, 189, 248, 0.1),
+    inset 0 0 15px rgba(56, 189, 248, 0.1);
+}
+
+/* ==========================================
+   GET RESUME - GALAXY BUTTON
+========================================== */
+
+.header-resume-button.cosmic-button {
+  color: #ffffff;
+
+  background: linear-gradient(
+    115deg,
+    #12305e,
+    #3730a3,
+    #155e75,
+    #312e81
+  );
+
+  background-size: 300% 300%;
+
+  border: 1px solid #818cf8;
+
+  animation: cosmicGradient 6s ease infinite;
+
+  box-shadow:
+    0 0 15px rgba(99, 102, 241, 0.18),
+    inset 0 0 12px rgba(129, 140, 248, 0.08);
+}
+
+.header-resume-button.cosmic-button:hover {
+  color: #ffffff;
+  border-color: #a5b4fc;
+
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 0 25px rgba(99, 102, 241, 0.4),
+    0 0 45px rgba(56, 189, 248, 0.15),
+    inset 0 0 20px rgba(129, 140, 248, 0.15);
+}
+
+/* ==========================================
+   PLANETARY ORBIT RINGS
+========================================== */
+
+.cosmic-orbit {
+  position: absolute;
+
+  inset: -5px -9px;
+
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 50%;
+
+  transform: rotate(-10deg);
+
+  pointer-events: none;
+  z-index: 1;
+
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.header-resume-button .cosmic-orbit {
+  border-color: rgba(129, 140, 248, 0.5);
+}
+
+/* Primary orbiting star */
+
+.orbit-star {
+  position: absolute;
+
+  right: 10px;
+  top: 4px;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+  background: #e0f2fe;
+
+  box-shadow:
+    0 0 5px #ffffff,
+    0 0 10px #38bdf8,
+    0 0 16px #38bdf8;
+
+  animation: cosmicTwinkle 2s ease-in-out infinite;
+}
+
+/* Secondary orbiting star */
+
+.orbit-star-secondary {
+  position: absolute;
+
+  bottom: 2px;
+  left: 18px;
+
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+  background: #93c5fd;
+
+  box-shadow:
+    0 0 6px #60a5fa,
+    0 0 12px #60a5fa;
+
+  animation: cosmicTwinkle 2.5s ease-in-out infinite;
+}
+
+.header-resume-button .orbit-star {
+  background: #e0e7ff;
+
+  box-shadow:
+    0 0 5px #ffffff,
+    0 0 12px #818cf8,
+    0 0 18px #6366f1;
+}
+
+/* Orbit movement on hover */
+
+.cosmic-button:hover .cosmic-orbit {
+  border-color: rgba(125, 211, 252, 0.8);
+
+  animation: cosmicOrbit 2s ease-in-out infinite;
+}
+
+.cosmic-button:hover .orbit-star {
+  animation: cosmicStarPulse 0.8s ease-in-out infinite;
+}
+
+/* ==========================================
+   LEARN MORE ICON ANIMATIONS
+========================================== */
+
+.cosmic-sparkle {
+  color: #67e8f9;
+  flex-shrink: 0;
+
+  filter: drop-shadow(
+    0 0 5px rgba(56, 189, 248, 0.6)
+  );
+
+  transition: transform 0.6s ease;
+}
+
+.header-learn-button:hover .cosmic-sparkle {
+  transform: rotate(180deg) scale(1.2);
+}
+
+.cosmic-arrow {
+  color: #93c5fd;
+  flex-shrink: 0;
+
+  transition: transform 0.3s ease;
+}
+
+.header-learn-button:hover .cosmic-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* ==========================================
+   ROCKET LAUNCH ANIMATION
+========================================== */
+
+.rocket-container {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.cosmic-rocket {
+  position: relative;
+  z-index: 2;
+
+  color: #e0e7ff;
+
+  filter: drop-shadow(
+    0 0 4px rgba(147, 197, 253, 0.5)
+  );
+}
+
+.header-resume-button:hover .cosmic-rocket {
+  animation: cosmicRocketLaunch 0.9s ease;
+}
+
+/* Rocket exhaust flame */
+
+.rocket-flame {
+  position: absolute;
+
+  bottom: -4px;
+  left: -2px;
+
+  width: 6px;
+  height: 14px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    to bottom,
+    #ffffff,
+    #67e8f9,
+    #2563eb,
+    transparent
+  );
+
+  transform: rotate(45deg) scale(0);
+
+  filter: blur(1px);
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+.header-resume-button:hover .rocket-flame {
+  animation: cosmicRocketFlame 0.9s ease;
+}
+
+/* ==========================================
+   COSMIC LIGHT SWEEP
+========================================== */
+
+.cosmic-shine {
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+  overflow: hidden;
+
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cosmic-shine::after {
+  content: "";
+
+  position: absolute;
+
+  top: -30%;
+  left: -100%;
+
+  width: 50%;
+  height: 160%;
+
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+
+  transform: skewX(-25deg);
+}
+
+.cosmic-button:hover .cosmic-shine::after {
+  animation: cosmicLightSweep 0.9s ease;
+}
+
+/* ==========================================
+   CLICK EFFECT
+========================================== */
+
+.cosmic-button:active {
+  transform: scale(0.95);
+}
+
+.cosmic-button:active .cosmic-orbit {
+  transform: rotate(-10deg) scale(1.15);
+
+  opacity: 0.6;
+}
+
+/* ==========================================
+   ANIMATION KEYFRAMES
+========================================== */
+
+/* Moving galaxy gradient */
+
+@keyframes cosmicGradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Planetary orbit movement */
+
+@keyframes cosmicOrbit {
+  0%, 100% {
+    transform: rotate(-10deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(12deg) scale(1.04);
+  }
+}
+
+/* Star twinkling */
+
+@keyframes cosmicTwinkle {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+/* Hover star pulse */
+
+@keyframes cosmicStarPulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+}
+
+/* Rocket launch */
+
+@keyframes cosmicRocketLaunch {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  20% {
+    transform: translate(-2px, 2px);
+  }
+
+  45% {
+    transform: translate(6px, -8px);
+
+    filter: drop-shadow(
+      -4px 5px 5px #38bdf8
+    );
+  }
+
+  70% {
+    transform: translate(2px, -3px);
+  }
+
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Rocket exhaust */
+
+@keyframes cosmicRocketFlame {
+  0%, 100% {
+    opacity: 0;
+    transform: rotate(45deg) scale(0);
+  }
+
+  25%, 45% {
+    opacity: 1;
+    transform: rotate(45deg) scale(1.2);
+  }
+
+  65% {
+    opacity: 0.5;
+    transform: rotate(45deg) scale(0.6);
+  }
+}
+
+/* Moving light across button */
+
+@keyframes cosmicLightSweep {
+  from {
+    left: -100%;
+  }
+
+  to {
+    left: 150%;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1400px) {
+  .header-actions {
+    gap: 18px;
+  }
+
+  .cosmic-button {
+    padding: 11px 13px;
+    font-size: 11px;
+    min-height: 42px;
+  }
+
+  .cosmic-button-content {
+    gap: 6px;
+  }
+
+  .cosmic-orbit {
+    inset: -4px -6px;
+  }
+}
+
+@media (max-width: 1250px) {
+  .header-actions {
+    gap: 14px;
+  }
+
+  .cosmic-button {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .cosmic-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 1150px) {
+  .mobile-header-actions {
+    gap: 20px;
+    padding: 22px 10px 12px;
+  }
+
+  .mobile-header-actions .cosmic-button {
+    min-height: 46px;
+    font-size: 12px;
+  }
+
+  .cosmic-arrow {
+    display: block;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-button,
+  .cosmic-button *,
+  .cosmic-button *::before,
+  .cosmic-button *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .cosmic-button:hover {
+    transform: none;
+  }
+}
+
