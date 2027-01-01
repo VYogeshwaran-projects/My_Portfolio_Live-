@@ -1,10 +1,20 @@
 
 import { useState, useCallback } from "react";
 import { ReactLenis } from "lenis/react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import PropTypes from "prop-types";
+import {
+  GraduationCap,
+  CalendarDays,
+  BookOpen,
+  Award,
+  Sparkles,
+  Orbit,
+  CheckCircle2,
+  University,
+  Code2,
+} from "lucide-react";
 
-// Project Details
 const projects = [
   {
     title: "Olova! A Lightweight JavaScript Library",
@@ -22,8 +32,7 @@ const projects = [
     title: "A sleek portfolio built with React and Tailwind CSS",
     description:
       "A modern portfolio showcasing skills, projects and experience through an immersive and responsive design.",
-    image:
-      "https://imgtree.co/direct/PAv4fihK.png",
+    image: "https://imgtree.co/direct/PAv4fihK.png",
     category: "Web Development",
     year: "2026",
     color: "#A78BFA",
@@ -56,7 +65,6 @@ const projects = [
   },
 ];
 
-// Arrow Icon
 function ArrowIcon({ direction }) {
   return (
     <svg
@@ -83,7 +91,6 @@ ArrowIcon.propTypes = {
   direction: PropTypes.oneOf(["left", "right"]).isRequired,
 };
 
-// Rocket Icon
 function RocketIcon() {
   return (
     <svg
@@ -100,12 +107,11 @@ function RocketIcon() {
       <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
       <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6.05 11A22 22 0 0 1 12 15z" />
       <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
-      <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+      <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5-4-5" />
     </svg>
   );
 }
 
-// Main Projects Component
 export default function Projects() {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduceMotion = useReducedMotion();
@@ -128,85 +134,118 @@ export default function Projects() {
     <ReactLenis root>
       <main className="relative min-h-screen w-full bg-transparent text-white overflow-hidden">
 
-        {/* PROJECTS HEADING */}
-        <section className="relative z-10 pt-28 pb-5 px-4 text-center">
+        {/* =====================================
+            PROJECTS HEADING
+            Only heading design updated
+        ===================================== */}
 
-          {/* Rounded Universe Badge */}
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="flex justify-center mb-5"
-          >
-            <div className="
-              inline-flex items-center gap-3
-              px-5 py-2.5
-              rounded-full
-              border border-cyan-400/40
-              bg-slate-900/60
-              backdrop-blur-xl
-              shadow-[0_0_20px_rgba(56,189,248,0.12)]
-              hover:border-violet-400/60
-              hover:shadow-[0_0_25px_rgba(139,92,246,0.20)]
-              transition-all duration-300
-            ">
-              <span className="text-cyan-400">
-                <RocketIcon />
-              </span>
+        <section
+          className="
+            relative z-30
+            w-full
+            pt-28 md:pt-28
+            pb-5
+            px-4
+            flex flex-col
+            items-center
+            text-center
+            overflow-visible
+            isolate
+          "
+        >
+          {/* Glassy Universe Badge */}
 
-              <span className="
-                text-xs font-semibold
-                tracking-[0.18em]
-                uppercase text-slate-200
-              ">
+          
+
+              <span
+                className="
+                 edu-section-badge
+                "
+              >
+                <Orbit size={16} />
                 My Creative Universe
               </span>
-            </div>
-          </motion.div>
 
-          {/* Main Title */}
+          {/* Main Heading */}
+
           <motion.h1
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
             className="
-              text-4xl md:text-5xl
-              font-bold tracking-tight
+              relative z-10
+              block
+              w-full
+              text-center
+              text-4xl
+              sm:text-5xl
+              md:text-6xl
+              font-extrabold
+              tracking-tight
+              leading-[1.15]
               text-white
+              overflow-visible
             "
           >
-            Explore My{" "}
-            <span className="
-              bg-gradient-to-r
-              from-cyan-400 via-blue-400 to-violet-400
-              bg-clip-text text-transparent
-            ">
+            <span className="text-white">Explore My </span>
+
+            <span
+              className="
+                inline-block
+                bg-linear-to-r
+                from-cyan-400
+                via-blue-400
+                to-violet-400
+                bg-clip-text
+                text-transparent
+                pb-1
+                pr-1
+              "
+            >
               Projects
             </span>
           </motion.h1>
 
+          {/* Subtitle */}
+
           <motion.p
-            initial={reduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="mt-3 text-sm md:text-base text-slate-400"
+            className="
+              relative z-10
+              mt-3
+              text-sm md:text-base
+              font-medium
+              text-slate-300
+              text-center
+              max-w-2xl
+              leading-relaxed
+              px-2
+            "
           >
             A collection of ideas transformed into digital experiences.
           </motion.p>
-
         </section>
 
-        {/* 3D ORBITAL SHOWCASE */}
-        <section className="
-          relative z-10
-          w-full
-          min-h-[520px] md:min-h-[540px]
-          flex flex-col items-center justify-center
-          overflow-hidden
-          px-2
-        ">
+        {/* =====================================
+            3D ORBITAL SHOWCASE
+            Original card animation preserved
+        ===================================== */}
 
+        <section
+          className="
+            relative z-10
+            w-full
+            min-h-[520px] md:min-h-[540px]
+            flex flex-col
+            items-center justify-center
+            overflow-hidden
+            px-2
+          "
+        >
           {/* Orbital Stage */}
+
           <div
             className="
               relative w-full
@@ -215,21 +254,18 @@ export default function Projects() {
             "
             style={{ perspective: "1600px" }}
           >
-
-            {/* Project Cards */}
             <div className="relative w-full h-full flex items-center justify-center">
 
               {projects.map((project, index) => {
-
                 const total = projects.length;
 
-                let offset = (index - activeIndex + total) % total;
+                let offset =
+                  (index - activeIndex + total) % total;
 
                 if (offset > total / 2) {
                   offset -= total;
                 }
 
-                // Show active and neighboring cards
                 if (Math.abs(offset) > 1) return null;
 
                 const isActive = offset === 0;
@@ -262,7 +298,7 @@ export default function Projects() {
                     style={{
                       transformStyle: "preserve-3d",
                       transformOrigin: "center center",
-                      pointerEvents: isActive ? "auto" : "auto",
+                      pointerEvents: "auto",
                     }}
                     className={`
                       absolute
@@ -275,17 +311,20 @@ export default function Projects() {
                       ${isActive ? "cursor-default" : "cursor-pointer"}
                     `}
                   >
-
                     {/* Card Background */}
-                    <div className="
-                      absolute inset-0
-                      bg-gradient-to-br
-                      from-[#10294b]/95
-                      via-[#10152e]/95
-                      to-[#291a50]/95
-                    " />
+
+                    <div
+                      className="
+                        absolute inset-0
+                        bg-gradient-to-br
+                        from-[#10294b]/95
+                        via-[#10152e]/95
+                        to-[#291a50]/95
+                      "
+                    />
 
                     {/* Glowing Border */}
+
                     <div
                       className="absolute inset-0 rounded-3xl pointer-events-none"
                       style={{
@@ -298,21 +337,25 @@ export default function Projects() {
                     />
 
                     {/* Card Content */}
-                    <div className="
-                      relative z-10
-                      flex flex-col md:flex-row
-                      h-full w-full
-                    ">
 
+                    <div
+                      className="
+                        relative z-10
+                        flex flex-col md:flex-row
+                        h-full w-full
+                      "
+                    >
                       {/* Image */}
-                      <div className="
-                        relative
-                        w-full md:w-[50%]
-                        h-[190px] md:h-full
-                        overflow-hidden
-                        bg-slate-950/80
-                      ">
 
+                      <div
+                        className="
+                          relative
+                          w-full md:w-[50%]
+                          h-[190px] md:h-full
+                          overflow-hidden
+                          bg-slate-950/80
+                        "
+                      >
                         <img
                           src={project.image}
                           alt={project.title}
@@ -325,23 +368,30 @@ export default function Projects() {
                         />
 
                         {/* Image Overlay */}
-                        <div className="
-                          absolute inset-0
-                          bg-gradient-to-t
-                          from-[#080d20]/90
-                          via-transparent to-transparent
-                        " />
+
+                        <div
+                          className="
+                            absolute inset-0
+                            bg-gradient-to-t
+                            from-[#080d20]/90
+                            via-transparent
+                            to-transparent
+                          "
+                        />
 
                         {/* Project Number */}
-                        <div className="
-                          absolute top-4 left-4
-                          px-4 py-2
-                          rounded-full
-                          bg-slate-950/75
-                          backdrop-blur-xl
-                          border border-white/20
-                          flex items-center gap-2
-                        ">
+
+                        <div
+                          className="
+                            absolute top-4 left-4
+                            px-4 py-2
+                            rounded-full
+                            bg-slate-950/75
+                            backdrop-blur-xl
+                            border border-white/20
+                            flex items-center gap-2
+                          "
+                        >
                           <span
                             className="w-2 h-2 rounded-full"
                             style={{
@@ -350,50 +400,61 @@ export default function Projects() {
                             }}
                           />
 
-                          <span className="
-                            text-xs font-semibold
-                            text-white tracking-wide
-                          ">
-                            PROJECT / {String(index + 1).padStart(2, "0")}
+                          <span
+                            className="
+                              text-xs font-semibold
+                              text-white tracking-wide
+                            "
+                          >
+                            PROJECT /{" "}
+                            {String(index + 1).padStart(2, "0")}
                           </span>
                         </div>
 
                         {/* Featured Work */}
-                        <div className="
-                          absolute bottom-5 left-5
-                          flex items-center gap-2
-                        ">
+
+                        <div
+                          className="
+                            absolute bottom-5 left-5
+                            flex items-center gap-2
+                          "
+                        >
                           <RocketIcon />
-                          <span className="
-                            text-xs tracking-[0.2em]
-                            text-white/80 font-semibold
-                          ">
+
+                          <span
+                            className="
+                              text-xs tracking-[0.2em]
+                              text-white/80 font-semibold
+                            "
+                          >
                             FEATURED WORK
                           </span>
                         </div>
-
                       </div>
 
-                      {/* Details */}
-                      <div className="
-                        w-full md:w-[50%]
-                        p-5 md:p-8
-                        flex flex-col justify-between
-                        bg-gradient-to-br
-                        from-white/[0.07]
-                        to-violet-500/[0.09]
-                        border-l border-white/10
-                      ">
+                      {/* Project Details */}
 
+                      <div
+                        className="
+                          w-full md:w-[50%]
+                          p-5 md:p-8
+                          flex flex-col justify-between
+                          bg-gradient-to-br
+                          from-white/[0.07]
+                          to-violet-500/[0.09]
+                          border-l border-white/10
+                        "
+                      >
                         <div>
-
                           {/* Category and Year */}
-                          <div className="
-                            flex items-center
-                            justify-between gap-3
-                            mb-5
-                          ">
 
+                          <div
+                            className="
+                              flex items-center
+                              justify-between gap-3
+                              mb-5
+                            "
+                          >
                             <div className="flex items-center gap-3">
                               <span
                                 className="w-2 h-2 rounded-full"
@@ -415,53 +476,53 @@ export default function Projects() {
                               </span>
                             </div>
 
-                            <span className="
-                              text-xs text-slate-400
-                            ">
+                            <span className="text-xs text-slate-400">
                               {project.year}
                             </span>
-
                           </div>
 
                           {/* Title */}
-                          <h2 className="
-                            text-xl md:text-2xl
-                            font-bold leading-tight
-                            text-white
-                            mb-4
-                          ">
+
+                          <h2
+                            className="
+                              text-xl md:text-2xl
+                              font-bold leading-tight
+                              text-white
+                              mb-4
+                            "
+                          >
                             {project.title}
                           </h2>
 
                           {/* Description */}
-                          <p className="
-                            text-sm md:text-[14px]
-                            leading-6
-                            text-slate-300
-                            line-clamp-4
-                          ">
+
+                          <p
+                            className="
+                              text-sm md:text-[14px]
+                              leading-6
+                              text-slate-300
+                              line-clamp-4
+                            "
+                          >
                             {project.description}
                           </p>
-
                         </div>
 
                         {/* Action Buttons */}
+
                         <div className="mt-5">
+                          <div
+                            className="
+                              h-px w-full
+                              bg-gradient-to-r
+                              from-cyan-400/40
+                              via-violet-400/30
+                              to-transparent
+                              mb-5
+                            "
+                          />
 
-                          <div className="
-                            h-px w-full
-                            bg-gradient-to-r
-                            from-cyan-400/40
-                            via-violet-400/30
-                            to-transparent
-                            mb-5
-                          " />
-
-                          <div className="
-                            grid grid-cols-2 gap-3
-                          ">
-
-                            {/* Source Code */}
+                          <div className="grid grid-cols-2 gap-3">
                             <ProjectLink
                               href={project.githubLink}
                               color="#38DDF5"
@@ -469,38 +530,34 @@ export default function Projects() {
                               icon="github"
                             />
 
-                            {/* Live Preview */}
                             <ProjectLink
                               href={project.liveLink}
                               color="#C4A5FF"
                               label="Live Preview"
                               icon="globe"
                             />
-
                           </div>
-
                         </div>
-
                       </div>
-
                     </div>
-
                   </motion.div>
                 );
               })}
-
             </div>
           </div>
 
-          {/* ORBITAL NAVIGATION */}
-          <div className="
-            relative z-30
-            flex items-center justify-center
-            gap-5 md:gap-7
-            mt-1
-          ">
+          {/* Orbital Navigation */}
 
+          <div
+            className="
+              relative z-30
+              flex items-center justify-center
+              gap-5 md:gap-7
+              mt-1
+            "
+          >
             {/* Previous */}
+
             <button
               onClick={previousProject}
               aria-label="Previous project"
@@ -522,8 +579,8 @@ export default function Projects() {
             </button>
 
             {/* Dots */}
-            <div className="flex items-center gap-3">
 
+            <div className="flex items-center gap-3">
               {projects.map((project, index) => (
                 <button
                   key={index}
@@ -553,10 +610,10 @@ export default function Projects() {
                   />
                 </button>
               ))}
-
             </div>
 
             {/* Next */}
+
             <button
               onClick={nextProject}
               aria-label="Next project"
@@ -576,32 +633,35 @@ export default function Projects() {
             >
               <ArrowIcon direction="right" />
             </button>
-
           </div>
 
           {/* Project Counter */}
-          <div className="
-            mt-4
-            text-xs font-semibold
-            tracking-[0.25em]
-            text-slate-400
-          ">
+
+          <div
+            className="
+              mt-4
+              text-xs font-semibold
+              tracking-[0.25em]
+              text-slate-400
+            "
+          >
             <span className="text-cyan-400">
               {String(activeIndex + 1).padStart(2, "0")}
             </span>
             {" / "}
             {String(projects.length).padStart(2, "0")}
           </div>
-
         </section>
-
       </main>
     </ReactLenis>
   );
 }
 
 
+// =====================================
 // PROJECT ACTION BUTTON
+// =====================================
+
 function ProjectLink({ href, color, label, icon }) {
   const enabled = Boolean(href);
 
@@ -643,7 +703,9 @@ function ProjectLink({ href, color, label, icon }) {
         {label}
       </span>
 
-      <span className="text-xs" aria-hidden="true">↗</span>
+      <span className="text-xs" aria-hidden="true">
+        ↗
+      </span>
     </>
   );
 
@@ -656,9 +718,10 @@ function ProjectLink({ href, color, label, icon }) {
     rounded-xl
     border
     transition-all duration-300
-    ${enabled
-      ? "hover:-translate-y-1 hover:brightness-125"
-      : "opacity-60 cursor-not-allowed"
+    ${
+      enabled
+        ? "hover:-translate-y-1 hover:brightness-125"
+        : "opacity-60 cursor-not-allowed"
     }
   `;
 
@@ -666,7 +729,9 @@ function ProjectLink({ href, color, label, icon }) {
     color,
     borderColor: `${color}55`,
     background: `${color}12`,
-    boxShadow: enabled ? `inset 0 0 15px ${color}08` : "none",
+    boxShadow: enabled
+      ? `inset 0 0 15px ${color}08`
+      : "none",
   };
 
   if (!enabled) {
