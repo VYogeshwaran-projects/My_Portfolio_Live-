@@ -189,21 +189,21 @@ export default function Projects() {
           >
             <span className="text-white">Explore My </span>
 
-            <span
-              className="
-                inline-block
-                bg-linear-to-r
-                from-cyan-400
-                via-blue-400
-                to-violet-400
-                bg-clip-text
-                text-transparent
-                pb-1
-                pr-1
-              "
-            >
-              Projects
-            </span>
+           <span
+  className="
+    inline-block
+    bg-linear-to-r
+    from-cyan-400
+    via-blue-500
+    to-violet-400
+    bg-clip-text
+    text-transparent
+    pb-1
+    pr-1
+  "
+>
+  Projects
+</span>
           </motion.h1>
 
           {/* Subtitle */}
