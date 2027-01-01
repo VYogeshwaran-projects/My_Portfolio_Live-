@@ -188,10 +188,8 @@ export default function Projects() {
             "
           >
             <span className="text-white">Explore My </span>
-
            <span
   className="
-    inline-block
     bg-linear-to-r
     from-cyan-400
     via-blue-500
