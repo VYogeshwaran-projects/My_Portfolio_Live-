@@ -134,93 +134,97 @@ export default function Projects() {
     <ReactLenis root>
       <main className="relative min-h-screen w-full bg-transparent text-white overflow-hidden">
 
-       
-{/* PROJECTS HEADING */}
-<section
+        {/* =====================================
+            PROJECTS HEADING
+            Only heading design updated
+        ===================================== */}
+
+        <section
+          className="
+            relative z-30
+            w-full
+            pt-28 md:pt-28
+            pb-5
+            px-4
+            flex flex-col
+            items-center
+            text-center
+            overflow-visible
+            isolate
+          "
+        >
+          {/* Glassy Universe Badge */}
+
+          
+
+              <span
+                className="
+                 edu-section-badge
+                "
+              >
+                <Orbit size={16} />
+                My Creative Universe
+              </span>
+
+          {/* Main Heading */}
+
+          <motion.h1
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="
+              relative z-10
+              block
+              w-full
+              text-center
+              text-4xl
+              sm:text-5xl
+              md:text-6xl
+              font-extrabold
+              tracking-tight
+              leading-[1.15]
+              text-white
+              overflow-visible
+            "
+          >
+            <span className="text-white">Explore My </span>
+           <span
   className="
-    relative z-30 w-full
-    pt-28 md:pt-28 pb-5 px-4
-    flex flex-col items-center
-    text-center overflow-visible isolate
+    bg-linear-to-r
+    from-cyan-400
+    via-blue-500
+    to-violet-400
+    bg-clip-text
+    text-transparent
+    pb-1
+    pr-1
   "
 >
-  {/* Animated glass badge */}
-  <motion.span
-    initial={reduceMotion ? false : { opacity: 0, y: -20, scale: 0.9 }}
-    animate={{ opacity: 1, y: 0, scale: 1 }}
-    transition={{ duration: 0.7, ease: "easeOut" }}
-    whileHover={reduceMotion ? {} : { scale: 1.05 }}
-    className="edu-section-badge"
-  >
-    <Orbit size={16} />
-    My Creative Universe
-  </motion.span>
+  Projects
+</span>
+          </motion.h1>
 
-  {/* Main animated heading */}
-  <motion.h1
-    initial={reduceMotion ? false : { opacity: 0, y: 35, filter: "blur(10px)" }}
-    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-    transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-    className="
-      relative z-30 mt-6
-      text-4xl sm:text-5xl md:text-6xl lg:text-7xl
-      font-extrabold tracking-tight leading-tight
-      text-white
-    "
-  >
-    Explore My{" "}
-    <motion.span
-      className="inline-block"
-      style={{
-        background: "linear-gradient(90deg, #22d3ee, #3b82f6, #a78bfa)",
-        backgroundSize: "200% auto",
-        WebkitBackgroundClip: "text",
-        backgroundClip: "text",
-        WebkitTextFillColor: "transparent",
-        paddingBottom: "6px",
-        paddingRight: "5px"
-      }}
-      animate={
-        reduceMotion
-          ? {}
-          : {
-              backgroundPosition: ["0% center", "200% center", "0% center"]
-            }
-      }
-      transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
-    >
-      Projects
-    </motion.span>
-  </motion.h1>
+          {/* Subtitle */}
 
-  {/* Animated underline */}
-  <motion.div
-    initial={{ width: 0, opacity: 0 }}
-    animate={{ width: "120px", opacity: 1 }}
-    transition={{ duration: 0.8, delay: 0.8 }}
-    className="mt-3 h-[3px] rounded-full"
-    style={{
-      background: "linear-gradient(90deg, #22d3ee, #3b82f6, #a78bfa)",
-      boxShadow: "0 0 18px rgba(56,189,248,0.5)"
-    }}
-  />
-
-  {/* Subtitle */}
-  <motion.p
-    initial={reduceMotion ? false : { opacity: 0, y: 15 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.8, delay: 0.6 }}
-    className="
-      relative z-10 mt-5 px-2
-      text-sm md:text-base font-medium
-      text-slate-300 text-center
-      max-w-2xl leading-relaxed
-    "
-  >
-    A collection of ideas transformed into digital experiences.
-  </motion.p>
-</section>
-
+          <motion.p
+            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="
+              relative z-10
+              mt-3
+              text-sm md:text-base
+              font-medium
+              text-slate-300
+              text-center
+              max-w-2xl
+              leading-relaxed
+              px-2
+            "
+          >
+            A collection of ideas transformed into digital experiences.
+          </motion.p>
+        </section>
 
         {/* =====================================
             3D ORBITAL SHOWCASE
