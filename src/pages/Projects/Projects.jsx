@@ -1,328 +1,705 @@
+
+import { useState, useCallback } from "react";
 import { ReactLenis } from "lenis/react";
-import { useTransform, motion, useScroll, useReducedMotion } from "framer-motion";
-import { useRef, useEffect } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import PropTypes from "prop-types";
 
+// Project Details
 const projects = [
   {
     title: "Olova! A Lightweight JavaScript Library",
     description:
       "A lightweight JavaScript library for creating beautiful, responsive UI components.",
-    src: "rock.jpg",
-    link: "https://i.postimg.cc/DwgWTfP0/Annotation-2025-03-19-113338.png",
-    color: "#5196fd",
+    image:
+      "https://i.postimg.cc/DwgWTfP0/Annotation-2025-03-19-113338.png",
+    category: "JavaScript Library",
+    year: "2025",
+    color: "#38BDF8",
+    githubLink: "https://github.com/VYogeshwaran-projects",
+    liveLink: "",
+  },
+  {
+    title: "A sleek portfolio built with React and Tailwind CSS",
+    description:
+      "A modern portfolio showcasing skills, projects and experience through an immersive and responsive design.",
+    image:
+      "https://imgtree.co/direct/PAv4fihK.png",
+    category: "Web Development",
+    year: "2026",
+    color: "#A78BFA",
+    githubLink: "https://github.com/VYogeshwaran-projects",
+    liveLink: "https://my-portfolio-live-chi.vercel.app/",
+  },
+  {
+    title: "CodeWhisperer",
+    description:
+      "A powerful online code editor featuring real-time code execution, syntax highlighting and multi-language support.",
+    image:
+      "https://i.postimg.cc/J4jPVFY0/Annotation-2025-04-01-204723.png",
+    category: "Developer Tool",
+    year: "2025",
+    color: "#38BDF8",
     githubLink: "",
     liveLink: "",
   },
   {
-    title: "A sleek portfolio built with React and Tailwind CSS ",
+    title: "CodeKori",
     description:
-      "A sleek portfolio built with React and Tailwind CSS to showcase your skills, projects, and experience in a modern design.",
-    src: "tree.jpg",
-    link: "https://i.postimg.cc/J75CKyrs/Annotation-2025-04-01-203959.png",
-    color: "#8f89ff",
-    githubLink: "",
-    liveLink: "",
-  },
-  {
-    title: "🚀 CodeWhisperer",
-    description:
-      "🚀 CodeWhisperer A powerful online code editor built with React and Tailwind CSS. Featuring real-time code execution, syntax highlighting, multi-language support, and a sleek UI. Start coding instantly! 💻✨",
-    src: "water.jpg",
-    link: "https://i.postimg.cc/J4jPVFY0/Annotation-2025-04-01-204723.png",
-    color: "#fff",
-    githubLink: "",
-    liveLink: "",
-  },
-  {
-    title: "CodeKori 🔥",
-    description:
-      "CodeKori is a powerful online code editor built with React and Tailwind CSS. Featuring real-time code execution, syntax highlighting, multi-language support, and a sleek UI. Start coding instantly! 💻✨",
-    src: "house.jpg",
-    link: "https://i.postimg.cc/cHQr4fpR/Annotation-2025-04-01-205350.png",
-    color: "#ed649e",
+      "An interactive online code editor built with React and Tailwind CSS, designed for a smooth coding experience.",
+    image:
+      "https://i.postimg.cc/cHQr4fpR/Annotation-2025-04-01-205350.png",
+    category: "Web Application",
+    year: "2025",
+    color: "#F472B6",
     githubLink: "",
     liveLink: "",
   },
 ];
 
+// Arrow Icon
+function ArrowIcon({ direction }) {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {direction === "left" ? (
+        <path d="m15 18-6-6 6-6" />
+      ) : (
+        <path d="m9 18 6-6-6-6" />
+      )}
+    </svg>
+  );
+}
+
+ArrowIcon.propTypes = {
+  direction: PropTypes.oneOf(["left", "right"]).isRequired,
+};
+
+// Rocket Icon
+function RocketIcon() {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+      <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6.05 11A22 22 0 0 1 12 15z" />
+      <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+      <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+    </svg>
+  );
+}
+
+// Main Projects Component
 export default function Projects() {
-  const container = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: container,
-    offset: ["start start", "end end"],
-  });
+  const [activeIndex, setActiveIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    // Add specific styles for 1366x768 resolution
-    const style = document.createElement("style");
-    style.textContent = `
-      @media screen and (width: 1366px) and (height: 768px),
-             screen and (width: 1367px) and (height: 768px),
-             screen and (width: 1368px) and (height: 769px) {
-        .project-card {
-          scale: 0.85;
-          margin-top: -5vh;
-        }
-        .project-container {
-          height: 90vh;
-        }
-      }
-    `;
-    document.head.appendChild(style);
+  const nextProject = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % projects.length);
+  }, []);
 
-    // Resolution check function
-    const checkResolution = () => {
-      const isTargetResolution =
-        window.innerWidth >= 1360 &&
-        window.innerWidth <= 1370 &&
-        window.innerHeight >= 760 &&
-        window.innerHeight <= 775;
+  const previousProject = useCallback(() => {
+    setActiveIndex(
+      (prev) => (prev - 1 + projects.length) % projects.length
+    );
+  }, []);
 
-      if (isTargetResolution) {
-        document.documentElement.style.setProperty("--project-scale", "0.85");
-        document.documentElement.style.setProperty("--project-margin", "-5vh");
-      } else {
-        document.documentElement.style.setProperty("--project-scale", "1");
-        document.documentElement.style.setProperty("--project-margin", "0");
-      }
-    };
-
-    checkResolution();
-    window.addEventListener("resize", checkResolution);
-
-    return () => {
-      document.head.removeChild(style);
-      window.removeEventListener("resize", checkResolution);
-    };
+  const selectProject = useCallback((index) => {
+    setActiveIndex(index);
   }, []);
 
   return (
     <ReactLenis root>
-      <main className="relative min-h-screen bg-transparent" ref={container}>
-        <section className="relative text-white w-full bg-transparent">
-          {projects.map((project, i) => {
-            const targetScale = 1 - (projects.length - i) * 0.05;
-            return (
-              <Card
-                key={`p_${i}`}
-                i={i}
-                url={project.link}
-                title={project.title}
-                color={project.color}
-                description={project.description}
-                progress={scrollYProgress}
-                range={[i * 0.25, 1]}
-                targetScale={targetScale}
-                githubLink={project.githubLink}
-                liveLink={project.liveLink}
-              />
-            );
-          })}
+      <main className="relative min-h-screen w-full bg-transparent text-white overflow-hidden">
+
+        {/* PROJECTS HEADING */}
+        <section className="relative z-10 pt-28 pb-5 px-4 text-center">
+
+          {/* Rounded Universe Badge */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="flex justify-center mb-5"
+          >
+            <div className="
+              inline-flex items-center gap-3
+              px-5 py-2.5
+              rounded-full
+              border border-cyan-400/40
+              bg-slate-900/60
+              backdrop-blur-xl
+              shadow-[0_0_20px_rgba(56,189,248,0.12)]
+              hover:border-violet-400/60
+              hover:shadow-[0_0_25px_rgba(139,92,246,0.20)]
+              transition-all duration-300
+            ">
+              <span className="text-cyan-400">
+                <RocketIcon />
+              </span>
+
+              <span className="
+                text-xs font-semibold
+                tracking-[0.18em]
+                uppercase text-slate-200
+              ">
+                My Creative Universe
+              </span>
+            </div>
+          </motion.div>
+
+          {/* Main Title */}
+          <motion.h1
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="
+              text-4xl md:text-5xl
+              font-bold tracking-tight
+              text-white
+            "
+          >
+            Explore My{" "}
+            <span className="
+              bg-gradient-to-r
+              from-cyan-400 via-blue-400 to-violet-400
+              bg-clip-text text-transparent
+            ">
+              Projects
+            </span>
+          </motion.h1>
+
+          <motion.p
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="mt-3 text-sm md:text-base text-slate-400"
+          >
+            A collection of ideas transformed into digital experiences.
+          </motion.p>
+
         </section>
+
+        {/* 3D ORBITAL SHOWCASE */}
+        <section className="
+          relative z-10
+          w-full
+          min-h-[520px] md:min-h-[540px]
+          flex flex-col items-center justify-center
+          overflow-hidden
+          px-2
+        ">
+
+          {/* Orbital Stage */}
+          <div
+            className="
+              relative w-full
+              h-[440px] md:h-[470px]
+              flex items-center justify-center
+            "
+            style={{ perspective: "1600px" }}
+          >
+
+            {/* Project Cards */}
+            <div className="relative w-full h-full flex items-center justify-center">
+
+              {projects.map((project, index) => {
+
+                const total = projects.length;
+
+                let offset = (index - activeIndex + total) % total;
+
+                if (offset > total / 2) {
+                  offset -= total;
+                }
+
+                // Show active and neighboring cards
+                if (Math.abs(offset) > 1) return null;
+
+                const isActive = offset === 0;
+
+                return (
+                  <motion.div
+                    key={index}
+                    initial={false}
+                    animate={{
+                      x: isActive ? 0 : offset * 650,
+                      scale: isActive ? 1 : 0.76,
+                      rotateY: isActive ? 0 : offset * -24,
+                      opacity: isActive ? 1 : 0.48,
+                      zIndex: isActive ? 20 : 10,
+                      filter: isActive
+                        ? "blur(0px)"
+                        : "blur(1.5px)",
+                    }}
+                    transition={
+                      reduceMotion
+                        ? { duration: 0 }
+                        : {
+                            duration: 0.85,
+                            ease: [0.22, 1, 0.36, 1],
+                          }
+                    }
+                    onClick={() => {
+                      if (!isActive) selectProject(index);
+                    }}
+                    style={{
+                      transformStyle: "preserve-3d",
+                      transformOrigin: "center center",
+                      pointerEvents: isActive ? "auto" : "auto",
+                    }}
+                    className={`
+                      absolute
+                      w-[88%] sm:w-[82%] md:w-[760px]
+                      h-[400px] md:h-[420px]
+                      rounded-3xl
+                      overflow-hidden
+                      border border-white/20
+                      shadow-[0_20px_70px_rgba(0,0,0,0.45)]
+                      ${isActive ? "cursor-default" : "cursor-pointer"}
+                    `}
+                  >
+
+                    {/* Card Background */}
+                    <div className="
+                      absolute inset-0
+                      bg-gradient-to-br
+                      from-[#10294b]/95
+                      via-[#10152e]/95
+                      to-[#291a50]/95
+                    " />
+
+                    {/* Glowing Border */}
+                    <div
+                      className="absolute inset-0 rounded-3xl pointer-events-none"
+                      style={{
+                        boxShadow: `
+                          inset 0 0 0 1px ${project.color}35,
+                          inset 0 1px 0 rgba(255,255,255,0.18),
+                          0 0 30px ${project.color}16
+                        `,
+                      }}
+                    />
+
+                    {/* Card Content */}
+                    <div className="
+                      relative z-10
+                      flex flex-col md:flex-row
+                      h-full w-full
+                    ">
+
+                      {/* Image */}
+                      <div className="
+                        relative
+                        w-full md:w-[50%]
+                        h-[190px] md:h-full
+                        overflow-hidden
+                        bg-slate-950/80
+                      ">
+
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          loading="lazy"
+                          className="
+                            w-full h-full
+                            object-cover
+                            transition-transform duration-700
+                          "
+                        />
+
+                        {/* Image Overlay */}
+                        <div className="
+                          absolute inset-0
+                          bg-gradient-to-t
+                          from-[#080d20]/90
+                          via-transparent to-transparent
+                        " />
+
+                        {/* Project Number */}
+                        <div className="
+                          absolute top-4 left-4
+                          px-4 py-2
+                          rounded-full
+                          bg-slate-950/75
+                          backdrop-blur-xl
+                          border border-white/20
+                          flex items-center gap-2
+                        ">
+                          <span
+                            className="w-2 h-2 rounded-full"
+                            style={{
+                              backgroundColor: project.color,
+                              boxShadow: `0 0 10px ${project.color}`,
+                            }}
+                          />
+
+                          <span className="
+                            text-xs font-semibold
+                            text-white tracking-wide
+                          ">
+                            PROJECT / {String(index + 1).padStart(2, "0")}
+                          </span>
+                        </div>
+
+                        {/* Featured Work */}
+                        <div className="
+                          absolute bottom-5 left-5
+                          flex items-center gap-2
+                        ">
+                          <RocketIcon />
+                          <span className="
+                            text-xs tracking-[0.2em]
+                            text-white/80 font-semibold
+                          ">
+                            FEATURED WORK
+                          </span>
+                        </div>
+
+                      </div>
+
+                      {/* Details */}
+                      <div className="
+                        w-full md:w-[50%]
+                        p-5 md:p-8
+                        flex flex-col justify-between
+                        bg-gradient-to-br
+                        from-white/[0.07]
+                        to-violet-500/[0.09]
+                        border-l border-white/10
+                      ">
+
+                        <div>
+
+                          {/* Category and Year */}
+                          <div className="
+                            flex items-center
+                            justify-between gap-3
+                            mb-5
+                          ">
+
+                            <div className="flex items-center gap-3">
+                              <span
+                                className="w-2 h-2 rounded-full"
+                                style={{
+                                  backgroundColor: project.color,
+                                  boxShadow: `0 0 12px ${project.color}`,
+                                }}
+                              />
+
+                              <span
+                                className="
+                                  text-[10px] md:text-xs
+                                  font-bold tracking-[0.2em]
+                                  uppercase
+                                "
+                                style={{ color: project.color }}
+                              >
+                                {project.category}
+                              </span>
+                            </div>
+
+                            <span className="
+                              text-xs text-slate-400
+                            ">
+                              {project.year}
+                            </span>
+
+                          </div>
+
+                          {/* Title */}
+                          <h2 className="
+                            text-xl md:text-2xl
+                            font-bold leading-tight
+                            text-white
+                            mb-4
+                          ">
+                            {project.title}
+                          </h2>
+
+                          {/* Description */}
+                          <p className="
+                            text-sm md:text-[14px]
+                            leading-6
+                            text-slate-300
+                            line-clamp-4
+                          ">
+                            {project.description}
+                          </p>
+
+                        </div>
+
+                        {/* Action Buttons */}
+                        <div className="mt-5">
+
+                          <div className="
+                            h-px w-full
+                            bg-gradient-to-r
+                            from-cyan-400/40
+                            via-violet-400/30
+                            to-transparent
+                            mb-5
+                          " />
+
+                          <div className="
+                            grid grid-cols-2 gap-3
+                          ">
+
+                            {/* Source Code */}
+                            <ProjectLink
+                              href={project.githubLink}
+                              color="#38DDF5"
+                              label="Source Code"
+                              icon="github"
+                            />
+
+                            {/* Live Preview */}
+                            <ProjectLink
+                              href={project.liveLink}
+                              color="#C4A5FF"
+                              label="Live Preview"
+                              icon="globe"
+                            />
+
+                          </div>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </motion.div>
+                );
+              })}
+
+            </div>
+          </div>
+
+          {/* ORBITAL NAVIGATION */}
+          <div className="
+            relative z-30
+            flex items-center justify-center
+            gap-5 md:gap-7
+            mt-1
+          ">
+
+            {/* Previous */}
+            <button
+              onClick={previousProject}
+              aria-label="Previous project"
+              className="
+                w-11 h-11
+                flex items-center justify-center
+                rounded-full
+                border border-cyan-400/30
+                bg-slate-900/70
+                text-cyan-300
+                backdrop-blur-xl
+                hover:bg-cyan-400/20
+                hover:border-cyan-400
+                hover:shadow-[0_0_20px_rgba(34,211,238,0.25)]
+                transition-all duration-300
+              "
+            >
+              <ArrowIcon direction="left" />
+            </button>
+
+            {/* Dots */}
+            <div className="flex items-center gap-3">
+
+              {projects.map((project, index) => (
+                <button
+                  key={index}
+                  onClick={() => selectProject(index)}
+                  aria-label={`View project ${index + 1}`}
+                  aria-current={
+                    activeIndex === index ? "true" : undefined
+                  }
+                  className="
+                    relative h-3
+                    flex items-center justify-center
+                  "
+                >
+                  <motion.span
+                    animate={{
+                      width: activeIndex === index ? 32 : 9,
+                      backgroundColor:
+                        activeIndex === index
+                          ? project.color
+                          : "#64748b",
+                    }}
+                    transition={{ duration: 0.3 }}
+                    className="
+                      h-2 rounded-full
+                      shadow-[0_0_12px_rgba(56,189,248,0.3)]
+                    "
+                  />
+                </button>
+              ))}
+
+            </div>
+
+            {/* Next */}
+            <button
+              onClick={nextProject}
+              aria-label="Next project"
+              className="
+                w-11 h-11
+                flex items-center justify-center
+                rounded-full
+                border border-violet-400/30
+                bg-slate-900/70
+                text-violet-300
+                backdrop-blur-xl
+                hover:bg-violet-400/20
+                hover:border-violet-400
+                hover:shadow-[0_0_20px_rgba(167,139,250,0.25)]
+                transition-all duration-300
+              "
+            >
+              <ArrowIcon direction="right" />
+            </button>
+
+          </div>
+
+          {/* Project Counter */}
+          <div className="
+            mt-4
+            text-xs font-semibold
+            tracking-[0.25em]
+            text-slate-400
+          ">
+            <span className="text-cyan-400">
+              {String(activeIndex + 1).padStart(2, "0")}
+            </span>
+            {" / "}
+            {String(projects.length).padStart(2, "0")}
+          </div>
+
+        </section>
+
       </main>
     </ReactLenis>
   );
 }
 
-function Card({
-  i,
-  title,
-  description,
-  url,
-  color,
-  progress,
-  range,
-  targetScale,
-  githubLink,
-  liveLink,
-}) {
-  const container = useRef(null);
-  const scale = useTransform(progress, range, [1, targetScale]);
-  const reduceMotion = useReducedMotion();
-  const { scrollYProgress: entryProgress } = useScroll({
-    target: container,
-    offset: ["start end", "start start"],
-  });
-  const revealOpacity = useTransform(entryProgress, [0, 0.65], [0.25, 1]);
-  const revealY = useTransform(entryProgress, [0, 0.75], [40, 0]);
-  const energy = useTransform(entryProgress, [0, 0.25, 0.65, 1], [0, 1, 0.8, 0]);
-  const energyAngle = useTransform(entryProgress, [0, 1], [0, 360]);
-  const energyBackground = useTransform(energyAngle, angle =>
-    `conic-gradient(from ${angle}deg, transparent 0%, transparent 65%, #38bdf8 85%, #e0f2fe 96%, transparent 100%)`
+
+// PROJECT ACTION BUTTON
+function ProjectLink({ href, color, label, icon }) {
+  const enabled = Boolean(href);
+
+  const content = (
+    <>
+      {icon === "github" ? (
+        <svg
+          width="21"
+          height="21"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+        </svg>
+      ) : (
+        <svg
+          width="21"
+          height="21"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+      )}
+
+      <span className="text-xs md:text-sm font-semibold whitespace-nowrap">
+        {label}
+      </span>
+
+      <span className="text-xs" aria-hidden="true">↗</span>
+    </>
   );
 
-  return (
-    <div
-      ref={container}
-      className="h-screen flex items-center justify-center sticky top-0 project-container"
-    >
-      <motion.div
-        style={{
-          scale,
-          top: `calc(-5vh + ${i * 25}px)`,
-          transformTemplate: (_, generated) => `${generated === "none" ? "" : generated} scale(var(--project-scale, 1))`,
-          marginTop: "var(--project-margin, 0)",
-        }}
-        className="relative -top-[25%] h-auto w-[90%] md:w-[85%] lg:w-[75%] xl:w-[65%] origin-top project-card"
-        whileHover={{
-          y: -8,
-          transition: { duration: 0.3 },
-        }}
+  const className = `
+    min-w-0
+    flex items-center justify-center
+    gap-2
+    px-2 md:px-3
+    py-3
+    rounded-xl
+    border
+    transition-all duration-300
+    ${enabled
+      ? "hover:-translate-y-1 hover:brightness-125"
+      : "opacity-60 cursor-not-allowed"
+    }
+  `;
+
+  const style = {
+    color,
+    borderColor: `${color}55`,
+    background: `${color}12`,
+    boxShadow: enabled ? `inset 0 0 15px ${color}08` : "none",
+  };
+
+  if (!enabled) {
+    return (
+      <div
+        className={className}
+        style={style}
+        aria-disabled="true"
+        title={`Add your ${label} URL to enable this link`}
       >
-        {/* Independent scroll reveal preserves the outer stacking transform. */}
-        <motion.div
-          className="relative rounded-2xl p-[1px]"
-          style={{
-            opacity: reduceMotion ? 1 : revealOpacity,
-            y: reduceMotion ? 0 : revealY,
-            border: "1px solid rgba(56,189,248,.32)",
-            background: "transparent",
-            boxShadow: "0 16px 55px rgba(0,0,0,.32), 0 0 22px rgba(56,189,248,.09)",
-          }}
-        >
-          <motion.div
-            aria-hidden="true"
-            className="absolute inset-[-2px] rounded-2xl pointer-events-none"
-            style={{ opacity: reduceMotion ? 0 : energy, background: energyBackground, filter: "blur(8px)", padding: 2, mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)", maskComposite: "exclude" }}
-          />
-          <motion.div
-            aria-hidden="true"
-            className="absolute inset-[-1px] rounded-2xl pointer-events-none"
-            style={{ opacity: reduceMotion ? 0 : energy, background: energyBackground, padding: 2, mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)", maskComposite: "exclude" }}
-          />
-        <div className="relative w-full flex flex-col md:flex-row rounded-2xl overflow-hidden shadow-xl backdrop-blur-xl"
-          style={{ background: "linear-gradient(135deg, rgba(30,58,88,.48), rgba(8,15,32,.66) 55%, rgba(30,41,75,.42))", boxShadow: "inset 0 1px 0 rgba(255,255,255,.18), inset 0 0 30px rgba(125,211,252,.04)", border: "1px solid rgba(148,210,255,.20)" }}>
-          {/* Image section - full width on mobile, 55% on desktop */}
-          <div className="w-full md:w-[55%] h-[250px] md:h-[400px] lg:h-[450px] relative overflow-hidden">
-            <motion.img
-              src={url}
-              alt={title}
-              className="w-full h-full object-cover opacity-90"
-              initial={{ scale: 1 }}
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.4 }}
-            />
+        {content}
+      </div>
+    );
+  }
 
-            {/* Colored overlay on hover */}
-            <motion.div
-              className="absolute inset-0"
-              style={{ backgroundColor: color, mixBlendMode: "overlay" }}
-              initial={{ opacity: 0 }}
-              whileHover={{ opacity: 0.3 }}
-              transition={{ duration: 0.3 }}
-            />
-
-            {/* Project number */}
-            <div className="absolute top-4 left-4 md:top-6 md:left-6 bg-black/50 backdrop-blur-md text-white px-3 py-1 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-medium">
-              Project {i + 1}
-            </div>
-          </div>
-
-          {/* Content section - full width on mobile, 45% on desktop */}
-          <div className="w-full md:w-[45%] p-6 md:p-8 lg:p-10 flex flex-col justify-between md:border-l border-sky-200/10">
-            <div>
-              <div className="flex items-center gap-3 mb-4 md:mb-6">
-                <div
-                  className="w-2 h-2 md:w-3 md:h-3 rounded-full"
-                  style={{ backgroundColor: color }}
-                />
-                <div className="h-[1px] w-12 md:w-20 bg-gray-600" />
-              </div>
-
-              <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-2 md:mb-4">
-                {title}
-              </h2>
-              <p className="text-sm md:text-base text-slate-300 leading-relaxed line-clamp-3 md:line-clamp-none max-w-md">
-                {description}
-              </p>
-            </div>
-
-            <div className="mt-4 md:mt-auto pt-4">
-              <div className="w-full h-[1px] bg-gray-800 mb-4 md:mb-6" />
-
-              <div className="flex items-center gap-4">
-                {/* GitHub Link */}
-                <motion.a
-                  href={githubLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-2"
-                  whileHover={{ y: -3 }}
-                  transition={{ type: "spring", stiffness: 400 }}
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke={color}
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                  </svg>
-                  <span
-                    className="text-xs md:text-sm font-medium"
-                    style={{ color }}
-                  >
-                    Code
-                  </span>
-                </motion.a>
-
-                {/* Live Link */}
-                <motion.a
-                  href={liveLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-2"
-                  whileHover={{ y: -3 }}
-                  transition={{ type: "spring", stiffness: 400 }}
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke={color}
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="2" y1="12" x2="22" y2="12"></line>
-                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                  </svg>
-                  <span
-                    className="text-xs md:text-sm font-medium"
-                    style={{ color }}
-                  >
-                    Live
-                  </span>
-                </motion.a>
-              </div>
-            </div>
-          </div>
-        </div>
-        </motion.div>
-      </motion.div>
-    </div>
+  return (
+    <motion.a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+      style={style}
+      whileHover={{ y: -3 }}
+      whileTap={{ scale: 0.97 }}
+    >
+      {content}
+    </motion.a>
   );
 }
 
-// Add PropTypes validation
-Card.propTypes = {
-  i: PropTypes.number.isRequired,
-  title: PropTypes.string.isRequired,
-  description: PropTypes.string.isRequired,
-  url: PropTypes.string.isRequired,
+ProjectLink.propTypes = {
+  href: PropTypes.string,
   color: PropTypes.string.isRequired,
-  progress: PropTypes.object.isRequired,
-  range: PropTypes.array.isRequired,
-  targetScale: PropTypes.number.isRequired,
-  githubLink: PropTypes.string.isRequired,
-  liveLink: PropTypes.string.isRequired,
+  label: PropTypes.string.isRequired,
+  icon: PropTypes.oneOf(["github", "globe"]).isRequired,
 };

@@ -10,6 +10,8 @@ import {
 
 import "./Hero.css";
 
+import profileImage from "../../assets/images/office.jpg";
+
 /* ==========================================
    ANIMATED DEVELOPER ROLES
 ========================================== */
@@ -454,7 +456,7 @@ export default function Hero() {
             <div className="photo-border">
 
               <img
-                src="/profile.jpg"
+                src={profileImage}
                 alt="Yogesh Waran"
                 className="about-photo"
                 loading="lazy"
