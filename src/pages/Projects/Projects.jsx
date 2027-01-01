@@ -193,17 +193,6 @@ export default function Projects() {
     </motion.span>
   </motion.h1>
 
-  {/* Animated underline */}
-  <motion.div
-    initial={{ width: 0, opacity: 0 }}
-    animate={{ width: "120px", opacity: 1 }}
-    transition={{ duration: 0.8, delay: 0.8 }}
-    className="mt-3 h-[3px] rounded-full"
-    style={{
-      background: "linear-gradient(90deg, #22d3ee, #3b82f6, #a78bfa)",
-      boxShadow: "0 0 18px rgba(56,189,248,0.5)"
-    }}
-  />
 
   {/* Subtitle */}
   <motion.p
